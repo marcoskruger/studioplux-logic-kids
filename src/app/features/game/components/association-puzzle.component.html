@@ -1,0 +1,21 @@
+<section class="puzzle-card section-card">
+  <div class="concept-card">
+    <span class="concept-emoji">{{ level().concept.emoji }}</span>
+    <strong>{{ level().concept.label }}</strong>
+    <p>Qual combina melhor?</p>
+  </div>
+
+  <div class="options">
+    @for (option of level().options; track option.id) {
+      <button
+        type="button"
+        class="option-card"
+        [class.option-selected]="selectedAnswer() === option.id"
+        (click)="choose(option.id)"
+      >
+        <span>{{ option.emoji }}</span>
+        <span>{{ option.label }}</span>
+      </button>
+    }
+  </div>
+</section>

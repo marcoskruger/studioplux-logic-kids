@@ -1,0 +1,29 @@
+<button
+  type="button"
+  class="card section-card"
+  [class.card-locked]="!unlocked()"
+  [class.card-completed]="completed()"
+  [disabled]="!unlocked()"
+  (click)="onSelect()"
+>
+  <div class="card-top">
+    <span class="pill">Fase {{ level().id }}</span>
+    <span class="lock" aria-hidden="true">
+      @if (unlocked()) {
+        {{ completed() ? '🏆' : '🔓' }}
+      } @else {
+        🔒
+      }
+    </span>
+  </div>
+
+  <h3>{{ level().title }}</h3>
+  <p>{{ typeLabel() }} · {{ difficultyLabel() }}</p>
+  <p class="theme-line">Tema: {{ themeLabel() }}</p>
+
+  <div class="stars" aria-label="Estrelas da fase">
+    @for (star of [1, 2, 3]; track star) {
+      <span [class.star-filled]="star <= stars()">{{ star <= stars() ? '⭐' : '☆' }}</span>
+    }
+  </div>
+</button>

@@ -1,0 +1,53 @@
+.card {
+  width: 100%;
+  padding: 1.1rem;
+  text-align: left;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(251, 255, 255, 0.9));
+}
+
+.card-locked {
+  opacity: 0.7;
+  filter: grayscale(0.15);
+}
+
+.card-completed {
+  border-color: rgba(110, 219, 142, 0.5);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lock {
+  font-size: 1.35rem;
+}
+
+h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.theme-line {
+  margin-top: 0.3rem;
+  font-weight: 700;
+}
+
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+.star-filled {
+  filter: drop-shadow(0 3px 6px rgba(255, 203, 91, 0.3));
+}

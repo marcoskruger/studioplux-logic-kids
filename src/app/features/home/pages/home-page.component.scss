@@ -1,0 +1,240 @@
+.home-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.hero-copy {
+  padding: 0.35rem;
+}
+
+h1 {
+  margin: 1rem 0 0.65rem;
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  line-height: 0.95;
+}
+
+p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.age-selector {
+  margin-top: 1.3rem;
+}
+
+.theme-selector {
+  margin-top: 1.15rem;
+}
+
+.age-selector h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.times-table-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.age-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  text-align: left;
+  border-radius: 22px;
+  border: 2px solid rgba(116, 177, 231, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.age-card strong {
+  font-size: 1rem;
+}
+
+.age-card span {
+  color: var(--text-soft);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.age-card-active {
+  border-color: rgba(255, 109, 168, 0.42);
+  box-shadow: 0 14px 22px rgba(255, 109, 168, 0.16);
+}
+
+.theme-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 4rem;
+  padding: 0.9rem 1rem;
+  border-radius: 22px;
+  border: 2px solid rgba(116, 177, 231, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  text-align: left;
+}
+
+.theme-choice span {
+  font-size: 1.5rem;
+}
+
+.theme-choice-active {
+  border-color: rgba(255, 109, 168, 0.42);
+  box-shadow: 0 14px 22px rgba(255, 109, 168, 0.16);
+}
+
+.times-table-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.95rem;
+  text-align: left;
+  border-radius: 22px;
+  border: 2px solid rgba(116, 177, 231, 0.18);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.times-table-card span {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.times-table-card-active {
+  border-color: rgba(255, 109, 168, 0.42);
+  box-shadow: 0 14px 22px rgba(255, 109, 168, 0.16);
+}
+
+.age-note {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 20rem;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.98), rgba(255, 252, 232, 0.84)),
+    linear-gradient(180deg, rgba(255, 239, 188, 0.9), rgba(255, 255, 255, 0.7));
+  overflow: hidden;
+}
+
+.planet {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff8ca, #ffd772);
+  box-shadow: 0 16px 38px rgba(255, 203, 91, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.planet span {
+  font-size: 4rem;
+}
+
+.floating-card {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(119, 178, 233, 0.18);
+  font-size: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.floating-card-a {
+  top: 2rem;
+  left: 2rem;
+}
+
+.floating-card-b {
+  right: 2.1rem;
+  top: 3rem;
+}
+
+.floating-card-c {
+  left: 4rem;
+  bottom: 2rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature-card {
+  padding: 1.2rem;
+}
+
+.feature-card span {
+  font-size: 2rem;
+}
+
+.feature-card h2 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.feature-card p {
+  font-size: 0.98rem;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .age-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .times-table-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 16rem;
+  }
+}

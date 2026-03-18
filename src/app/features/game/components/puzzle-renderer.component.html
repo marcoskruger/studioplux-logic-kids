@@ -1,0 +1,34 @@
+@switch (level().type) {
+  @case ('pattern') {
+    <app-pattern-puzzle
+      [level]="asPattern(level())"
+      [selectedAnswer]="selectedAnswer()"
+      [disabled]="disabled()"
+      (answerSelected)="onAnswer($event)"
+    />
+  }
+  @case ('sequence') {
+    <app-sequence-puzzle
+      [level]="asSequence(level())"
+      [selectedAnswer]="selectedAnswer()"
+      [disabled]="disabled()"
+      (answerSelected)="onAnswer($event)"
+    />
+  }
+  @case ('association') {
+    <app-association-puzzle
+      [level]="asAssociation(level())"
+      [selectedAnswer]="selectedAnswer()"
+      [disabled]="disabled()"
+      (answerSelected)="onAnswer($event)"
+    />
+  }
+  @case ('odd-one-out') {
+    <app-odd-one-out-puzzle
+      [level]="asOddOneOut(level())"
+      [selectedAnswer]="selectedAnswer()"
+      [disabled]="disabled()"
+      (answerSelected)="onAnswer($event)"
+    />
+  }
+}

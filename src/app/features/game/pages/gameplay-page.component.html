@@ -1,0 +1,83 @@
+@if (currentLevel(); as level) {
+  <main class="page-content gameplay-page">
+    <section class="top-bar section-card">
+      <a class="secondary-button" routerLink="/levels">Voltar</a>
+
+      <div class="top-bar-copy">
+        <div class="top-bar-row">
+          <span class="pill">Fase {{ level.id }}</span>
+          <span class="pill">
+            {{ level.theme === 'alphabet' ? '🔤 Alfabeto' : level.theme === 'times-table' ? '✖️ Tabuada' : '🧩 Logica' }}
+          </span>
+          @if (level.theme === 'times-table' && level.timesTableNumber) {
+            <span class="pill">🧮 {{ level.timesTableNumber }}</span>
+          }
+          <span class="pill">⭐ {{ progressService.totalStars() }}</span>
+          <span class="pill">🎯 {{ progressService.totalScore() }}</span>
+        </div>
+
+        <h1>{{ level.title }}</h1>
+        <p>{{ level.prompt }}</p>
+      </div>
+    </section>
+
+    <section class="progress-card section-card">
+      <div class="progress-copy">
+        <span>Progresso</span>
+        <strong>{{ progressPercent() }}%</strong>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" [style.width.%]="progressPercent()"></div>
+      </div>
+    </section>
+
+    <section class="play-grid">
+      <div class="puzzle-side">
+        <app-puzzle-renderer
+          [level]="level"
+          [selectedAnswer]="gameState.selectedAnswer()"
+          [disabled]="gameState.isCompleted()"
+          (answerSelected)="onAnswer($event)"
+        />
+      </div>
+
+      <aside class="feedback-side section-card">
+        <div class="feedback-avatar" aria-hidden="true">
+          @if (gameState.feedbackState() === 'correct') {
+            🎉
+          } @else if (gameState.feedbackState() === 'incorrect') {
+            🙂
+          } @else {
+            🧠
+          }
+        </div>
+
+        <h2>{{ gameState.feedbackMessage() }}</h2>
+
+        @if (gameState.feedbackState() === 'correct') {
+          <div class="reward-card">
+            <strong>Voce ganhou {{ gameState.starsPreview() }} estrela(s)</strong>
+            <p>Que legal! A proxima fase ja esta aberta.</p>
+          </div>
+        }
+
+        @if (gameState.hintVisible()) {
+          <div class="hint-card">
+            <strong>Dica suave</strong>
+            <p>{{ level.hint }}</p>
+          </div>
+        }
+
+        <div class="feedback-actions">
+          @if (gameState.isCompleted()) {
+            <button type="button" class="primary-button" (click)="onNext()">
+              {{ nextLevelId() ? 'Proxima fase' : 'Ver fases' }}
+            </button>
+          } @else {
+            <a class="secondary-button" routerLink="/levels">Trocar fase</a>
+          }
+        </div>
+      </aside>
+    </section>
+  </main>
+}

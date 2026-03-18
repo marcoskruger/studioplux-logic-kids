@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.stars {
+  position: absolute;
+  inset: auto;
+  width: 10rem;
+  height: 10rem;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.stars::before,
+.stars::after {
+  content: '';
+  position: absolute;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 18%, transparent 19%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 14%, transparent 15%);
+  background-size: 2.8rem 2.8rem;
+  inset: 0;
+}
+
+.stars-left {
+  top: 8rem;
+  left: 1rem;
+  transform: rotate(-12deg);
+}
+
+.stars-right {
+  right: 1.5rem;
+  bottom: 7rem;
+  transform: rotate(8deg);
+}

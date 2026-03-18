@@ -1,0 +1,24 @@
+<section class="puzzle-card section-card">
+  <div class="numbers" aria-label="Sequencia da fase">
+    @for (item of level().sequence; track item + '-' + $index) {
+      <div class="number-bubble" [class.number-bubble-equation]="isEquationItem(item)">
+        {{ item }}
+      </div>
+    }
+
+    <div class="number-bubble number-bubble-question">?</div>
+  </div>
+
+  <div class="options">
+    @for (option of level().options; track option + '-' + $index) {
+      <button
+        type="button"
+        class="option-card"
+        [class.option-selected]="selectedAnswer() === option"
+        (click)="choose(option)"
+      >
+        {{ option }}
+      </button>
+    }
+  </div>
+</section>

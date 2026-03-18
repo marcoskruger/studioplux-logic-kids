@@ -1,0 +1,29 @@
+<section class="puzzle-card section-card">
+  <div class="sequence" aria-label="Sequencia do padrao">
+    @for (item of level().sequence; track item.id + $index) {
+      <div class="sequence-item" [style.--item-color]="item.color || '#ffffff'">
+        <span>{{ item.emoji }}</span>
+        <small>{{ item.label }}</small>
+      </div>
+    }
+
+    <div class="sequence-item sequence-question">
+      <span>❔</span>
+      <small>agora</small>
+    </div>
+  </div>
+
+  <div class="options">
+    @for (option of level().options; track option.id) {
+      <button
+        type="button"
+        class="option-card"
+        [class.option-selected]="selectedAnswer() === option.id"
+        (click)="choose(option.id)"
+      >
+        <span class="option-emoji">{{ option.emoji }}</span>
+        <span class="option-label">{{ option.label }}</span>
+      </button>
+    }
+  </div>
+</section>

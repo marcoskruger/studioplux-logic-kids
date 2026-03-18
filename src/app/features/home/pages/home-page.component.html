@@ -1,0 +1,113 @@
+<main class="page-content home-page">
+  <section class="hero section-card">
+    <div class="hero-copy">
+      <span class="pill">🌈 jogo educativo</span>
+      <h1>Mundo da Logica</h1>
+      <p>
+        Fases curtinhas, coloridas e cheias de padroes para treinar atencao, memoria e raciocinio.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-button" [routerLink]="['/play', nextLevelId()]">Jogar</a>
+        <a class="secondary-button" routerLink="/levels">Selecionar fase</a>
+      </div>
+
+      <section class="age-selector">
+        <h2>Escolha a idade</h2>
+        <div class="age-grid">
+          @for (ageGroup of ageGroups; track ageGroup.id) {
+            <button
+              type="button"
+              class="age-card"
+              [class.age-card-active]="selectedAgeGroup() === ageGroup.id"
+              (click)="selectAgeGroup(ageGroup.id)"
+            >
+              <strong>{{ ageGroup.label }}</strong>
+              <span>{{ ageGroup.subtitle }}</span>
+            </button>
+          }
+        </div>
+        <p class="age-note">{{ totalLevelsForAge() }} desafios disponiveis nessa faixa.</p>
+      </section>
+
+      <section class="theme-selector">
+        <h2>Escolha o tema</h2>
+        <div class="theme-grid">
+          @for (theme of themes; track theme.id) {
+            <button
+              type="button"
+              class="theme-choice"
+              [class.theme-choice-active]="selectedTheme() === theme.id"
+              (click)="selectTheme(theme.id)"
+            >
+              <span>{{ theme.icon }}</span>
+              <strong>{{ theme.label }}</strong>
+            </button>
+          }
+        </div>
+        <p class="age-note">{{ totalLevelsForTheme() }} fases nesse tema para essa idade.</p>
+      </section>
+
+      @if (selectedTheme() === 'times-table') {
+        <section class="theme-selector">
+          <h2>Escolha a tabuada</h2>
+          <div class="times-table-grid">
+            @for (table of timesTables; track table) {
+              <button
+                type="button"
+                class="times-table-card"
+                [class.times-table-card-active]="selectedTimesTable() === table"
+                (click)="selectTimesTable(table)"
+              >
+                <strong>Tabuada do {{ table }}</strong>
+                <span>{{ table }} x 1, {{ table }} x 2, {{ table }} x 3...</span>
+              </button>
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="planet">
+        <span>🧩</span>
+      </div>
+      <div class="floating-card floating-card-a">⭐</div>
+      <div class="floating-card floating-card-b">🔍</div>
+      <div class="floating-card floating-card-c">🎈</div>
+    </div>
+  </section>
+
+  <app-progress-summary
+    [levelsCompleted]="progressService.completedLevelsCount()"
+    [totalLevels]="totalLevels"
+    [totalStars]="progressService.totalStars()"
+    [totalScore]="progressService.totalScore()"
+  />
+
+  <section class="feature-grid">
+    <article class="feature-card section-card">
+      <span>🧠</span>
+      <h2>Padroes e sequencias</h2>
+      <p>Aprender brincando com cores, numeros e repeticoes simples.</p>
+    </article>
+
+    <article class="feature-card section-card">
+      <span>👀</span>
+      <h2>Atencao visual</h2>
+      <p>Descobrir o diferente, observar detalhes e combinar ideias.</p>
+    </article>
+
+    <article class="feature-card section-card">
+      <span>🏆</span>
+      <h2>Progressao leve</h2>
+      <p>Ganhar estrelas, abrir novas fases e voltar sempre que quiser.</p>
+    </article>
+
+    <article class="feature-card section-card">
+      <span>🔤</span>
+      <h2>Alfabeto e tabuada</h2>
+      <p>Temas escolares entram misturados aos jogos de logica para variar o aprendizado.</p>
+    </article>
+  </section>
+</main>

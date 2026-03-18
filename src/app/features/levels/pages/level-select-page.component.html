@@ -1,0 +1,125 @@
+<main class="page-content levels-page">
+  <section class="levels-header section-card">
+    <div>
+      <a class="secondary-button" routerLink="/">Voltar</a>
+      <h1>Escolha uma fase</h1>
+      <p>As proximas fases vao abrindo conforme a crianca conclui cada desafio.</p>
+      <div class="theme-pills">
+        <span class="pill">🧩 Logica</span>
+        <span class="pill">🔤 Alfabeto</span>
+        <span class="pill">✖️ Tabuada</span>
+      </div>
+    </div>
+
+    <a
+      class="primary-button"
+      [routerLink]="['/play', progressService.nextRecommendedLevelId(selectedAgeGroup(), selectedTheme(), selectedTimesTable())]"
+    >
+      Continuar
+    </a>
+  </section>
+
+  <app-progress-summary
+    [levelsCompleted]="progressService.completedLevelsCount()"
+    [totalLevels]="allLevelsCount"
+    [totalStars]="progressService.totalStars()"
+    [totalScore]="progressService.totalScore()"
+  />
+
+  <section class="filters section-card">
+    <div class="filter-group">
+      <strong>Idade</strong>
+      <div class="filter-row">
+        @for (ageGroup of ageGroups; track ageGroup.id) {
+          <button
+            type="button"
+            class="filter-chip"
+            [class.filter-chip-active]="selectedAgeGroup() === ageGroup.id"
+            (click)="selectAgeGroup(ageGroup.id)"
+          >
+            {{ ageGroup.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <strong>Tema</strong>
+      <div class="theme-catalog">
+        @for (theme of themeCatalog; track theme.id) {
+          <button
+            type="button"
+            class="theme-card"
+            [class.theme-card-active]="selectedTheme() === theme.id"
+            (click)="selectTheme(theme.id)"
+          >
+            <span class="theme-card-icon">{{ theme.icon }}</span>
+            <strong>{{ theme.label }}</strong>
+            <span>{{ theme.description }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <p class="filter-summary">
+      Mostrando apenas o tema {{ currentTheme().label }} para {{ selectedAgeGroup() }} anos.
+    </p>
+
+    @if (selectedTheme() === 'times-table') {
+      <div class="filter-group">
+        <strong>Tabuada</strong>
+        <div class="times-table-row">
+          @for (table of timesTables; track table) {
+            <button
+              type="button"
+              class="filter-chip"
+              [class.filter-chip-active]="selectedTimesTable() === table"
+              (click)="selectTimesTable(table)"
+            >
+              {{ table }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="theme-sections" aria-label="Catalogo por tema">
+    <article class="theme-section section-card">
+      <div class="theme-section-header">
+        <div>
+          <span class="pill">{{ currentTheme().icon }} {{ currentTheme().label }}</span>
+          @if (selectedTheme() === 'times-table') {
+            <span class="pill">🧮 Tabuada do {{ selectedTimesTable() }}</span>
+          }
+          <h2>{{ currentTheme().label }}</h2>
+          <p>{{ currentTheme().description }}</p>
+        </div>
+
+        @if (currentThemeRecommendedLevelId()) {
+          <a class="secondary-button" [routerLink]="['/play', currentThemeRecommendedLevelId()]">
+            Continuar tema
+          </a>
+        }
+      </div>
+
+      <div class="theme-stats">
+        <span class="pill">📚 {{ currentThemeLevels().length }} fases</span>
+        <span class="pill">🔓 {{ currentThemeUnlockedCount() }} liberadas</span>
+        <span class="pill">🏆 {{ currentThemeCompletedCount() }} concluidas</span>
+      </div>
+
+      <div class="levels-grid" aria-label="Lista de fases do tema escolhido">
+        @for (level of currentThemeLevels(); track level.id) {
+          <app-level-card
+            [level]="level"
+            [unlocked]="progressService.isLevelUnlocked(level.id)"
+            [completed]="progressService.isLevelCompleted(level.id)"
+            [stars]="progressService.starsForLevel(level.id)"
+            (selected)="onSelectLevel($event)"
+          />
+        }
+      </div>
+    </article>
+  </section>
+</main>

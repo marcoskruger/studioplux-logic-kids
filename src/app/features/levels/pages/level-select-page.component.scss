@@ -1,0 +1,151 @@
+.levels-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.levels-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem;
+}
+
+h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+}
+
+p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 1.02rem;
+}
+
+.theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.filters {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.filter-group {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-chip {
+  min-height: 2.9rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 2px solid rgba(116, 177, 231, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.filter-chip-active {
+  border-color: rgba(255, 109, 168, 0.42);
+  background: rgba(255, 240, 246, 0.92);
+}
+
+.filter-summary {
+  font-size: 0.95rem;
+}
+
+.theme-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.theme-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: left;
+  border-radius: 22px;
+  border: 2px solid rgba(116, 177, 231, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.theme-card-icon {
+  font-size: 1.6rem;
+}
+
+.theme-card span:last-child {
+  color: var(--text-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.theme-card-active {
+  border-color: rgba(255, 109, 168, 0.42);
+  background: rgba(255, 242, 246, 0.96);
+  box-shadow: 0 14px 24px rgba(255, 109, 168, 0.12);
+}
+
+.times-table-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.theme-sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.theme-section {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.theme-section-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.theme-section h2 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: 1.8rem;
+}
+
+.theme-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .levels-header,
+  .theme-section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .theme-catalog {
+    grid-template-columns: 1fr;
+  }
+}

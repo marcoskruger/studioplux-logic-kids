@@ -1,0 +1,112 @@
+.gameplay-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.top-bar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.top-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+h1 {
+  margin: 0.9rem 0 0.4rem;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+}
+
+p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 1.03rem;
+}
+
+.progress-card {
+  padding: 1rem 1.2rem;
+}
+
+.progress-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  font-weight: 800;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 1rem;
+  border-radius: 999px;
+  background: rgba(111, 177, 234, 0.16);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ff87b5, #ffcf5b);
+}
+
+.play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+  gap: 1rem;
+}
+
+.feedback-side {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.feedback-avatar {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fff8d1, #ffe08b);
+  font-size: 2.4rem;
+}
+
+.reward-card,
+.hint-card {
+  padding: 1rem;
+  border-radius: 22px;
+}
+
+.reward-card {
+  background: var(--success-soft);
+  border: 2px solid rgba(110, 219, 142, 0.32);
+}
+
+.hint-card {
+  background: rgba(255, 247, 211, 0.92);
+  border: 2px solid rgba(255, 203, 91, 0.32);
+}
+
+.reward-card p,
+.hint-card p {
+  margin-top: 0.4rem;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .play-grid,
+  .top-bar {
+    grid-template-columns: 1fr;
+  }
+}
